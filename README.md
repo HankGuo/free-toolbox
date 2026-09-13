@@ -1,23 +1,14 @@
 # 免费工具箱 free-toolbox
 
-把 [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev)(1300+ 个免费开发工具)里**真正能用**的工具,封装成 **12 个拿来即用的场景闭环**。
+把 [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev)(1300+ 个免费工具)里**真正能用**的工具,封装成 **12 个互相独立的 Skill**,每个 Skill 是一个完整闭环:你交代一句人话,AI 渐进式问你 1-2 个信息,直接生成成品文件(落地页、发票、计时器、代码),并把外部网站的操作压缩成编号短句,走完你就拥有一件具体的东西。
 
-每个工具的免费额度、注册要求、国内外网络可达性,均于 **2026-09-13 逐一实测核验**(核验方法与修正记录见下文)。
+所有工具的免费额度、注册要求、国内外网络可达性,于 **2026-09-13 逐一核验**;其中两个闭环做了**真机全链路实测**(证据见下文「实测记录」)。
 
-## 两种形态
+## 为什么是 12 个独立 Skill 而不是一个大 Skill
 
-| 形态 | 适合 | 入口 |
-|---|---|---|
-| **Skill(AI 助手插件)** | 想让 AI 直接帮你干完:渐进式问你 1-2 个信息,直接生成落地页、发票、代码等成品文件 | `./install.sh` 一键安装 |
-| **网页版(单文件)** | 想自己浏览、照着点:场景卡片 + 一步步向导,进度自动保存 | 双击 `index.html` |
+这 12 个场景彼此没有关联:做落地页的人不需要加载录音转写的知识。拆开后每个 Skill 只在被触发时加载自己那一份(约百行),上下文开销小、互不干扰。仓库统一维护,一处修正处处生效。
 
 ## 快速开始
-
-### 网页版(零安装)
-
-双击打开 `index.html`。本地单文件、无外部依赖,国内网络直接可用,手机浏览器也行。
-
-### Skill 版(推荐)
 
 ```bash
 git clone https://github.com/HankGuo/free-toolbox.git
@@ -25,7 +16,7 @@ cd free-toolbox
 ./install.sh
 ```
 
-安装脚本把 skill 软链到各主流 AI 编程工具的扫描目录(项目目录保持唯一数据源,改一处处处生效):
+安装脚本把 12 个 Skill 软链到各主流 AI 编程工具的扫描目录(仓库保持唯一数据源):
 
 | 工具 | 目录 |
 |---|---|
@@ -34,89 +25,108 @@ cd free-toolbox
 | Claude Code | `~/.claude/skills/` |
 | OpenAI Codex CLI | `~/.codex/skills/` |
 
-Claude Code 用户也可将本仓库根目录直接作为插件包安装(已含 `.claude-plugin/plugin.json`)。
+Claude Code 用户也可将本仓库根目录直接作为插件包安装(已含 `.claude-plugin/plugin.json`,`skills/` 下全部 Skill 自动发现)。
 
-装完重启会话,对 AI 说一句人话即可触发,例如:
+装完重启会话,对 AI 说一句人话即可触发对应 Skill,例如:
 
-- 「我想做个能收客户邮箱的主页」
-- 「帮我把本地 3000 端口的项目发给别人看」
-- 「录音想整理成会议纪要」
+- 「我想做个能收客户邮箱的主页」→ 触发 free-landing
+- 「帮我把本地 3000 端口的项目发给别人看」→ 触发 free-demo
+- 「录音想整理成会议纪要」→ 触发 free-transcript
 
-## 12 个场景闭环
+## 12 个 Skill 与典型适用场景
 
 ### 国内网络直接使用(全程无需代理)
 
-| # | 场景 | 解决的问题 | 工具链 |
+| Skill | 什么时候用 | 走完你得到什么 | 不适合谁 |
 |---|---|---|---|
-| 1 | 出海生意主页与获客 | 海外客户搜到你,却没有主页了解你、没有渠道留资 | Cloudflare Pages + FormSubmit + Brevo |
-| 2 | 网站挂了先知道 | 广告费在烧,落地页挂了却等客户来告诉 | UptimeRobot + Sentry + Instatus |
-| 3 | 跨境接单:约面、交付、收款 | 时差约会、客户催单、工时说不清、收款没发票 | Calendly + Trello + 内置计时器/发票生成 |
-| 4 | 个人作品集/名片页 | 简历作品散落各处,没有一个能发出去的网址 | Cloudflare Pages / Neocities |
-| 5 | 隐私注册 | 真实邮箱一给出就被营销轰炸 | 10minutemail + SimpleLogin |
-| 6 | 录音变文字纪要 | 一小时录音要听一下午 | Transcript LOL + AI 整理 |
-| 7 | 本地项目秒变公网链接 | localhost 别人看不见,部署又太重 | localhost.run / Pinggy(免注册,一条 ssh 命令) |
-| 8 | 不装 PS 改图做海报 | 临时要改图,装不起也不会 PS | Photopea + Canva + Excalidraw |
-| 9 | 域名邮箱 | QQ/163 邮箱在商务场合不正式 | ImprovMX / Zoho Mail |
-| 10 | 小团队知识库 | 经验散落在聊天记录,老人离职就带走 | Nuclino + GitBook |
+| **free-landing** | 做海外客户生意,客户搜到你却没有主页了解你、没有渠道留资 | 一个部署在 Cloudflare Pages 的落地页 + 表单留言直达你邮箱 + (可选)Brevo 群发触达 | 纯国内生意(邮件触达价值有限,主渠道应是微信) |
+| **free-monitor** | 网站在赚钱/在投广告,挂了要等客户来告诉 | UptimeRobot 5 分钟宕机邮件告警 + Sentry 前端报错 + Instatus 公开状态页 | 还没有网站的人 |
+| **free-freelance** | 接海外单,时差约会对不上、工时说不清、收款没发票 | Calendly 预约链接 + Trello 客户看板 + 本地计时器(导出 CSV)+ 发票模板 | 固定坐班不接私活的人 |
+| **free-portfolio** | 求职/接单,简历作品散落各处,没有一个能发出去的网址 | 单文件作品集页面 + 免费部署网址 | 需要复杂 CMS 的博客作者 |
+| **free-privacy** | 经常注册网站,怕真实邮箱被营销轰炸、被撞库 | 一套策略:一次性注册用 10minutemail,长期账号用 SimpleLogin 别名 | 只注册少数几个网站的人 |
+| **free-transcript** | 一小时录音要听一下午(采访/会议/播客) | Transcript LOL 逐字稿(每天 2 次、单次 ≤20 分钟)+ AI 整理好的纪要 | 经常转写长音频的重度用户(免费层不够) |
+| **free-demo** | 本地 localhost 别人看不见,部署又太重(Vibe Coding 高频) | 一条 ssh 命令拿到公网 https 链接,60 分钟内随便看 | 需要长期固定域名的人(链接是临时的) |
+| **free-design** | 临时要改图做封面,装不起也不会 PS | Photopea 改 PSD / Canva 套模板 / Excalidraw 画流程图的操作路径 | 专业设计师 |
+| **free-maildomain** | 有域名,想要 name@你的域名.com 的商务形象 | ImprovMX 转发(1 域名 25 别名)或 Zoho Mail 完整邮箱(5 人)的 DNS 配置清单 | 没有域名的人 |
+| **free-kb** | 3~10 人团队,经验散落在聊天记录,老人离职就带走 | 知识库目录框架(直接生成)+ Nuclino/GitBook 落点 | 超过 3 人且要实时共编的团队(免费层很快不够,建议直接上飞书/钉钉) |
 
-### 需要海外网络环境(整包都需要)
+### 需要海外网络环境(整包都需要,没有代理不要用)
 
-| # | 场景 | 解决的问题 | 工具链 |
+| Skill | 什么时候用 | 走完你得到什么 | 不适合谁 |
 |---|---|---|---|
-| 11 | 零成本跑通 AI 应用 | 不想先花钱买 API 才发现不可行 | OpenRouter + Cloudflare Workers + Langfuse |
-| 12 | 代码托管与自动发布 | 作品没有版本管理,更新靠手传文件 | GitHub + Vercel + Umami |
+| **free-aiapp** | 想给产品加 AI 功能,不想先花钱买 API 才发现不可行 | OpenRouter 免费模型 + Cloudflare Workers 代理代码 + Langfuse 观测接入 | 没有海外网络环境的用户(workers.dev 被墙,面向国内访客需绑自有域名) |
+| **free-opensrc** | 代码作品没有版本管理,更新靠手传文件 | GitHub 仓库 + Vercel push 自动发布 + Umami 访问统计 | 需要国内访问速度的站点(vercel.app 被墙,需绑自有域名) |
 
-每个场景都标注:适合谁、解决什么、产生什么价值、**不适合谁**(诚实边界)、网络要求、预计用时。
+每个 Skill 内部都写明:网络要求、适合谁、不适合谁、工具的免费额度与注册要求(全部无需信用卡,仅 Brevo 需手机短信验证)、渐进式收集清单、每步验收方法、收尾验收清单。
 
-## 核验方法与修正记录
+## 实测记录(2026-09-13)
 
-数据快照:**2026-09-13**。
+核验分三个等级,如实标注:
 
-- **免费额度**:逐一抓取官网定价页核对 + 当年第三方评测交叉验证,共核验 39 个工具。官网全部存活(HTTP 200)。
-- **国内可达性**:中美 DNS 解析对比(cntest.ontarionet.ca)实测 40+ 域名。局限:该方法不覆盖 SNI 阻断等所有封锁手段,且网络状况随时间地区波动。
-- **注册要求**:全部工具无需信用卡;仅 Brevo 需手机短信验证。
-- **已修正的清单过时信息**(原清单与现状不符处):
-  - Instatus 免费版订阅者从无限收紧为 200 人
-  - Render 免费带宽从 100GB/月缩水至 5GB/月
-  - OpenRouter 免费模型阵容轮换,DeepSeek 免费版已下架
-  - Jitsi Meet 主持人需登录(2023-08 起),参会者仍免注册
-  - GoatCounter 统计脚本域名 gc.zgo.at 被墙,国内访客页面请用 Umami
-  - Nuclino 免费存储从 5GB 缩水至 2GB
-  - ImprovMX 免费版仅 1 个域名
-  - Calendly 免费版仅 1 种会议类型
-  - Wormhole 免费上限实为 10GB(比清单更好)
-  - Zeitio 免费数据仅保留 90 天
+### 全链路真机实测(做了,跑通了)
 
-免费条款随时会变,使用前请以官网当时页面为准。
+**free-demo 隧道闭环 —— 跑通。** 本机起 `python3 -m http.server`,执行 `ssh -p 443 -R0:localhost:8123 a.pinggy.io`,数秒拿到公网链接,通过公网链接访问到本地页面内容。文档中 `qr@free.pinggy.io` 的写法同样实测可用。60 分钟时限为服务端明示,属实。同机测试 localhost.run:DNS 未污染,但 SSH 22 端口连接被中断(本机存在代理/防火墙拦截),**若你遇到同样情况,改用走 443 端口的 Pinggy**。此结论与 fallback 顺序已写进 free-demo Skill。
+
+**free-landing 表单收信闭环(FormSubmit)—— 跑通。** 在公网页面(本次即用上面的 Pinggy 链接)放置表单 → 首次提交后约 30 秒收到激活邮件 → 点击激活链接显示 Activated → 再次提交返回 success,邮件带自定义主题进入收件箱。实测发现两点,已写进 Skill:激活前提交的消息不丢,激活后会补发;激活按「邮箱 + 来源域名」进行,换新域名后首次提交可能需再次激活。
+
+### 数据级核验(查了官网,未逐一注册)
+
+39 个工具的免费额度逐一抓取官网定价页核对 + 第三方评测交叉验证;官网全部存活(HTTP 200);全部无需信用卡;仅 Brevo 需手机短信验证。涉及注册账号才能走完的环节(Cloudflare Pages 部署、UptimeRobot、Sentry、Brevo 等)**未逐一注册实测**,使用前以官网当时页面为准。核验数据库:[references/tools-db.md](references/tools-db.md)。
+
+### 国内可达性实测
+
+中美 DNS 解析对比(cntest.ontarionet.ca)实测 40+ 域名。局限:该方法不覆盖 SNI 阻断等所有封锁手段,且网络状况随时间地区波动。
+
+**已修正的清单过时信息**(原清单与现状不符处):
+
+- Instatus 免费版订阅者从无限收紧为 200 人
+- Render 免费带宽从 100GB/月缩水至 5GB/月
+- OpenRouter 免费模型阵容轮换,DeepSeek 免费版已下架
+- Jitsi Meet 主持人需登录(2023-08 起),参会者仍免注册
+- GoatCounter 统计脚本域名 gc.zgo.at 被墙,国内访客页面请用 Umami
+- Nuclino 免费存储从 5GB 缩水至 2GB
+- ImprovMX 免费版仅 1 个域名
+- Calendly 免费版仅 1 种会议类型
+- Wormhole 免费上限实为 10GB(比清单更好)
+- Zeitio 免费数据仅保留 90 天
 
 ## 设计原则
 
-1. **一个场景一个闭环**:不堆工具,每个场景走完你拥有一件具体的东西
-2. **网络要求不混杂**:每个包要么全程国内直连,要么整包标注「需海外网络」
+1. **一个 Skill 一个闭环**:不堆工具,走完你拥有一件具体的东西
+2. **网络要求不混杂**:每个 Skill 要么全程国内直连,要么整包标注「需海外网络」
 3. **诚实边界**:不适合谁直接写出来;国内已有更好方案(如飞书/钉钉)的场景不硬推
 4. **全部 0 元**:只收录有真正免费层(非纯试用)的服务
-5. **一个 Skill 内部路由**:12 个场景共享同一份核验数据库,不拆成 12 个互相干扰的插件
+5. **直接产出成品**:Skill 直接生成落地页/发票/计时器/代码文件,而不是只甩链接
 
 ## 目录结构
 
 ```
 free-toolbox/
-├── .claude-plugin/plugin.json      # Claude Code 插件清单
-├── skills/free-toolbox/            # Skill 本体(唯一数据源)
-│   ├── SKILL.md                    # 行为约定:渐进式引导、直接产出成品
-│   └── references/
-│       ├── scenarios.md            # 12 个场景闭环
-│       └── tools-db.md             # 39 个工具的核验数据库
-├── install.sh                      # 一键软链安装到各 AI 工具
-├── index.html                      # 网页版(单文件,零依赖)
+├── .claude-plugin/plugin.json   # Claude Code 插件清单(自动发现 skills/ 下全部 Skill)
+├── skills/                      # 12 个独立 Skill(唯一数据源)
+│   ├── free-landing/SKILL.md    # 出海生意主页与获客(国内直连)
+│   ├── free-monitor/SKILL.md    # 网站宕机监控告警(国内直连)
+│   ├── free-freelance/SKILL.md  # 跨境接单:约面、交付、收款(国内直连)
+│   ├── free-portfolio/SKILL.md  # 个人作品集/名片页(国内直连)
+│   ├── free-privacy/SKILL.md    # 注册网站保护真实邮箱(国内直连)
+│   ├── free-transcript/SKILL.md # 录音/视频变文字纪要(国内直连)
+│   ├── free-demo/SKILL.md       # 本地项目立刻变公网链接(国内直连)
+│   ├── free-design/SKILL.md     # 不装 PS 改图做海报(国内直连)
+│   ├── free-maildomain/SKILL.md # 用自己的域名收发邮件(国内直连)
+│   ├── free-kb/SKILL.md         # 小团队知识库(国内直连)
+│   ├── free-aiapp/SKILL.md      # 零成本跑通 AI 应用原型(需海外网络)
+│   └── free-opensrc/SKILL.md    # 代码作品托管与自动发布(需海外网络)
+├── references/tools-db.md       # 39 个工具的主核验数据库(维护用)
+├── install.sh                   # 一键软链安装到各 AI 工具
+├── index.html                   # 网页版(单文件,零依赖,覆盖其中 5 个场景)
 ├── demo-output/landing-example.html  # Skill 规范生成的落地页示例
-├── LICENSE                         # MIT
+├── LICENSE                      # MIT
 └── README.md
 ```
 
 ## 贡献
 
-欢迎补充新场景或修正过时额度:改 `skills/free-toolbox/references/` 下对应文件即可,提 PR 时请附上官网定价页链接作为依据。
+欢迎补充新场景或修正过时额度:新场景在 `skills/` 下新建目录(参照现有 Skill 的结构),额度修正改 `references/tools-db.md` 及对应 Skill 内嵌数据。提 PR 时请附官网定价页链接作为依据。
 
 ## License
 
