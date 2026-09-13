@@ -1,0 +1,9 @@
+{
+  "name": "free-toolbox",
+  "description": "免费工具箱:12 个已核验的免费工具场景闭环(出海获客、宕机告警、跨境接单、隐私注册、录音转纪要、本地演示、域名邮箱、AI 原型等),渐进式引导用户补全信息并直接生成成品文件。所有工具免费额度与国内外可达性于 2026-09-13 实测核验。",
+  "version": "1.0.0",
+  "author": {
+    "name": "free-toolbox"
+  },
+  "keywords": ["free-tools", "free-for-dev", "workflow", "scenarios", "中文"]
+}
