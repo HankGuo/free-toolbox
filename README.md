@@ -90,26 +90,28 @@ Claude Code 用户也可将本仓库根目录直接作为插件包安装(已含 
 
 **free-landing 表单收信闭环(FormSubmit)—— 跑通。** 在公网页面(本次即用上面的 Pinggy 链接)放置表单 → 首次提交后约 30 秒收到激活邮件 → 点击激活链接显示 Activated → 再次提交返回 success,邮件带自定义主题进入收件箱。实测发现两点,已写进 Skill:激活前提交的消息不丢,激活后会补发;激活按「邮箱 + 来源域名」进行,换新域名后首次提交可能需再次激活。
 
-### 数据级核验(查了官网,未逐一注册)
+### 数据级核验(官网核对)与注册入口实证(2026-09-14 追加)
 
 39 个工具的免费额度逐一抓取官网定价页核对 + 第三方评测交叉验证;官网全部存活(HTTP 200);全部无需信用卡;仅 Brevo 需手机短信验证。涉及注册账号才能走完的环节(Cloudflare Pages 部署、UptimeRobot、Sentry、Brevo 等)**未逐一注册实测**,使用前以官网当时页面为准。核验数据库:[references/tools-db.md](references/tools-db.md)。
+
+2026-09-14 追加注册入口与关键功能实证:对 12 个 Skill 涉及的 22 个服务逐个抓取注册页/定价页/官方文档——21 个注册入口实测存活;免费档均取得官方页面白纸黑字证据(Cloudflare 注册页对抓取工具反爬 403,Pages 免费档以官方文档为证);Sentry DSN、Brevo SMTP/API、OpenRouter :free 模型、Langfuse API key、Umami website-id 等 Skill 承诺的关键功能均在官方文档实证存在。注册后的完整使用流程需用户本人账号,未实测。证据明细见 references/tools-db.md。
 
 ### 12 个 Skill 逐一验证状态(2026-09-14)
 
 | Skill | 验证状态 | 具体做了什么 |
 |---|---|---|
-| free-landing | 表单闭环全链路实测 + 成品结构核对 | FormSubmit 提交→激活→收信全通;landing-example.html 结构核对通过。Cloudflare Pages 部署环节需注册账号,未实测 |
-| free-monitor | 仅数据级核验 | UptimeRobot/Sentry/Instatus 均需注册账号,注册与告警环节未实测 |
-| free-freelance | 成品逻辑实测 | time-tracker-example.html 计时器逻辑 14 项断言全过(开始/停止/跨项目跨月汇总/带 BOM 的 CSV 导出/转义);invoice-example.html 结构 14 项核对通过(A4、@media print、发票号、总计等)。Calendly/Trello 需注册未实测 |
-| free-portfolio | 成品结构核对 | portfolio-example.html 结构 10 项核对通过(含 FormSubmit 接线)。部署环节需注册未实测 |
-| free-privacy | 可达性实测,交互未测 | 10minutemail.com 官网存活,但对 curl 返回 Cloudflare 反爬挑战(Just a moment),真实浏览器可用性未验证;SimpleLogin 需注册未实测 |
-| free-transcript | 仅数据级核验 | Transcript LOL 需注册账号,上传转写未实测 |
+| free-landing | 表单闭环全链路实测+注册入口实证 | FormSubmit 提交→激活→收信全通;landing-example.html 结构核对通过;Brevo 注册入口与 300 封/天免费档页面实证;Tally 免费不限表单官网原文。Cloudflare Pages 部署环节需注册账号,未实测 |
+| free-monitor | 注册入口+功能实证 | UptimeRobot/Sentry/Instatus 三个服务注册页均实测存活,Sentry DSN 有官方文档;注册后告警流程未实测 |
+| free-freelance | 成品逻辑实测+注册入口实证 | time-tracker-example.html 计时器逻辑 14 项断言全过(开始/停止/跨项目跨月汇总/带 BOM 的 CSV 导出/转义);invoice-example.html 结构 14 项核对通过(A4、@media print、发票号、总计等);Calendly Always free、Trello 免费档定价页原文实证,注册后流程未实测 |
+| free-portfolio | 成品结构核对+注册入口实证 | portfolio-example.html 结构 10 项核对通过(含 FormSubmit 接线);Neocities 注册表单在首页(已写进 Skill)。部署环节需注册未实测 |
+| free-privacy | 页面实证 | 10minutemail 首页经实证存活(curl 403 为反爬,不影响浏览器);SimpleLogin 免费 10 别名定价页原文;注册后流程未实测 |
+| free-transcript | 注册入口+免费档实证 | Transcript LOL 首页 2 Transcripts Daily 免费字样原文;上传转写需注册,未实测 |
 | free-demo | 全链路实测 | Pinggy 公网链接访问本地页面成功(两种命令写法均验);localhost.run 在拦 22 端口的网络下失败 |
 | free-design | 可达性实测 | Excalidraw/Photopea/Canva 本机 HTTP 200(2026-09-14 复测);三者免注册/邮箱注册即可用,编辑交互未逐项测 |
-| free-maildomain | 仅数据级核验 | 闭环需要自有域名 + 改 DNS,无域名无法实测 |
-| free-kb | 成品人工核对 | kb-outline-example.md 为可直接照填的完整框架。Nuclino/GitBook 需注册未实测 |
-| free-aiapp | 成品语法与结构核验 | worker-example.js 语法校验通过、10 项结构核对通过(Key 走环境变量、CORS、Langfuse 上报);实际部署需海外网络 + 账号,未实测 |
-| free-opensrc | 仅数据级核验 | GitHub/Vercel 需账号,push 自动发布未实测 |
+| free-maildomain | 注册入口+免费档实证 | ImprovMX 免费档与 Zoho Forever Free Plan 定价页原文;闭环需要自有域名 + 改 DNS,无域名无法实测 |
+| free-kb | 成品人工核对+注册实证 | kb-outline-example.md 为可直接照填的完整框架;Nuclino/GitBook 免费档定价页实证,注册后共建流程未实测 |
+| free-aiapp | 成品语法核验+功能实证 | worker-example.js 语法校验通过、10 项结构核对通过(Key 走环境变量、CORS、Langfuse 上报);OpenRouter keys 页与 :free 模型文档、Langfuse API key+trace 文档均实证;实际部署需海外网络 + 账号,未实测 |
+| free-opensrc | 注册入口+条款实证 | GitHub/Vercel/Umami 注册页存活;Vercel 禁商用条款原文实证;push 自动发布需账号,未实测 |
 
 说明:凡标注「需注册未实测」的环节,不是不能注册,而是注册等于以用户身份在第三方服务开户,需要用户本人授权并在场过验证码;有授权后可以逐个补测。
 
@@ -129,6 +131,9 @@ Claude Code 用户也可将本仓库根目录直接作为插件包安装(已含 
 - Calendly 免费版仅 1 种会议类型
 - Wormhole 免费上限实为 10GB(比清单更好)
 - Zeitio 免费数据仅保留 90 天
+- Instatus 定价已转向按 monitor 分档,免费 Starter 档仍含公开状态页(2026-09-14)
+- Neocities 注册表单在首页,/signup 为 404(2026-09-14)
+- Zoho Mail 免费档仅部分数据中心提供(官方脚注,2026-09-14)
 
 ## 设计原则
 

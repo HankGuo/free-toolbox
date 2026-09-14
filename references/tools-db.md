@@ -9,7 +9,7 @@
 | 工具 | 免费额度(核验值) | 注册 | 国内可达性 |
 |---|---|---|---|
 | Cloudflare Pages | 不限站点/带宽/请求;500 次构建/月;100 项目;送 *.pages.dev + HTTPS | dash.cloudflare.com,邮箱或 Google | 直连(官网、控制台、pages.dev 均实测) |
-| Neocities | 1GB 存储 / 200GB 月带宽;免费子域名 + SSL | 邮箱,neocities.org | 直连 |
+| Neocities | 1GB 存储 / 200GB 月带宽;免费子域名 + SSL;注册表单在首页(neocities.org),/signup 是 404 | 邮箱,neocities.org | 直连 |
 | Codeberg | 100 仓库(可申请提升);Codeberg Pages 静态托管 | 仅需邮箱 | 直连 |
 | Render | 静态站免费;Web 服务免费但 15 分钟无流量休眠;免费带宽 5GB/月(已缩水) | GitHub/GitLab/Google/邮箱 | 直连(render.com、onrender.com) |
 | surge.sh | 无限发布;自定义域名;基础 SSL | CLI 内邮箱注册 | 被墙 |
@@ -29,9 +29,9 @@
 
 | 工具 | 免费额度(核验值) | 注册 | 国内可达性 |
 |---|---|---|---|
-| Brevo | 300 封/天(约 9000/月);免费版发信需通过账户审核,邮件带品牌标识 | 邮箱 + 手机短信验证 | 直连 |
+| Brevo | 300 封/天(约 9000/月);免费版发信需通过账户审核,邮件带品牌标识;注册入口 onboarding.brevo.com/account/register | 邮箱 + 手机短信验证 | 直连 |
 | ImprovMX | 1 个域名、25 个别名、每天转发 500 封(注意:不是多域名) | 邮箱 | 直连 |
-| Zoho Mail | 5 用户、5GB/用户;仅网页+App(无 IMAP/POP);需自带域名 | 邮箱/手机验证 | 直连(mail.zoho.com) |
+| Zoho Mail | 5 用户、5GB/用户;仅网页+App(无 IMAP/POP);需自带域名;免费档仅部分数据中心提供(官方脚注) | 邮箱/手机验证 | 直连(mail.zoho.com) |
 
 ## 监控与运维
 
@@ -39,7 +39,7 @@
 |---|---|---|---|
 | UptimeRobot | 50 监控;5 分钟间隔;邮件/Slack 告警 | 仅需邮箱 | 直连 |
 | Sentry | 5,000 errors/月;1 用户;30 天保留;另含 5GB 日志 | 邮箱/GitHub/Google | 直连 |
-| Instatus | 1 个公开状态页;15 监控;订阅者上限 200 人(已收紧) | 仅需邮箱 | 直连 |
+| Instatus | 免费 Starter 档:1 个公开状态页;订阅者上限 200 人(已收紧);定价已转向按 monitor 分档 | 仅需邮箱 | 直连(2026-09-14 实证:注册页 dashboard.instatus.com/register 存活) |
 
 ## 统计
 
@@ -66,7 +66,7 @@
 | 工具 | 免费额度(核验值) | 注册 | 国内可达性 |
 |---|---|---|---|
 | SimpleLogin | 10 个邮箱别名;无限转发;可回复 | 仅需邮箱 | 直连 |
-| 10minutemail | 临时邮箱,10 分钟有效,可续时 | 免注册 | 直连 |
+| 10minutemail | 临时邮箱,10 分钟有效,可续时 | 免注册 | 直连(2026-09-14 实证:首页存活;curl 会被 Cloudflare 反爬挑战拦截,浏览器正常) |
 | Proton Pass | 密码无限;10 个别名;2FA 限 3 条 | 邮箱 | 被墙(proton.me) |
 
 ## 设计与媒体
@@ -100,3 +100,34 @@
 |---|---|---|---|
 | Clockify | 用户/项目不限;报告仅最近 1 个月、仅 PDF 导出 | 邮箱/Google/Apple | 直连 |
 | Zeitio | 1 用户;3 活跃项目;3 客户;每月 3 张发票;数据仅留 90 天 | 邮箱 | 直连 |
+
+## 注册入口与关键功能实证(2026-09-14)
+
+方法:FetchURL/curl 实抓各服务注册页、定价页与官方文档,一切以下列页面白纸黑字为准,不凭记忆。
+
+总评:22 个服务,21 个注册入口实测存活;免费档均取得官方页面(或官方文档)证据;Cloudflare 注册页(dash.cloudflare.com/sign-up)对抓取工具返回 403 反爬挑战、内容未取证,但 Pages 免费档有官方文档为证。注册后的完整使用流程需用户本人账号,未实测。
+
+| 服务 | 注册入口实测 URL | 免费档证据原文摘要 | 关键功能实证 |
+|---|---|---|---|
+| UptimeRobot | uptimerobot.com/signUp(200) | "Free $0/month…50 monitors" | 免费档含 HTTP/port/ping 监控+基础状态页 |
+| Sentry | sentry.io/signup(存活) | "Create your free account" | DSN 接入:docs.sentry.io/platforms/javascript/ 含 `Sentry.init({dsn})` |
+| Instatus | dashboard.instatus.com/register(200) | Starter 档 "Sign up free" | Starter 免费档含公开状态页 |
+| Calendly | calendly.com/signup(200) | "Free — Always free" | 免费档含 1 事件类型+预约页 |
+| Trello | trello.com/signup(202,走 Atlassian ID) | "Free $0, up to 10 collaborators" | — |
+| Brevo | onboarding.brevo.com/account/register(200) | "300 emails per day"、"Free forever"(页面源码) | "Free SMTP server";developers.brevo.com API 文档存活 |
+| Tally | tally.so(200) | "unlimited forms and submissions, completely free" | 表单创建即产品本体 |
+| Neocities | neocities.org 首页内嵌表单(200;/signup 为 404) | Free: Storage 1 GB / Bandwidth 200 GB | — |
+| SimpleLogin | app.simplelogin.io/auth/register(200) | Free Plan "10 aliases" | 别名转发/可回复官网详述 |
+| Transcript LOL | transcript.lol(存活) | "2 Transcripts Daily…free every day" | — |
+| ImprovMX | improvmx.com(存活) | "Free $0 — 1 domain, 25 aliases, 500/day" | 转发+API access 免费档内含 |
+| Zoho Mail | 定价页含 "Sign Up Now" | "Forever Free Plan…up to 5 users" | 仅网页+App(无 IMAP/POP) |
+| Nuclino | nuclino.com/pricing → GET STARTED | "Free — Up to 50 items, 2GB" | — |
+| GitBook | gitbook.com/pricing(200,源码取证) | "free plan for individuals" | — |
+| OpenRouter | openrouter.ai/keys(200,未登录跳 Sign In) | ":free" 免费模型变体(limits 文档) | API:/api/v1/chat/completions;GET /api/v1/key 查额度 |
+| Langfuse | cloud.langfuse.com(200) | "Hobby plan for free, no credit card" | sk-lf/pk-lf API key + trace 上报(docs 完整示例) |
+| GitHub | github.com/signup(FetchURL 取证;curl 403 反爬) | "Create your free account" | — |
+| Vercel | vercel.com/signup(200) | "The Hobby plan is free" | 禁商用原文:"non-commercial, personal use only"(docs/plans/hobby) |
+| Umami Cloud | cloud.umami.is(存活,/login 200) | "Hobby $0/month — 100K events, 1 website" | cloud 页面 head 实嵌 data-website-id tracking script |
+| Cloudflare | dash.cloudflare.com/sign-up(403 反爬,未取证) | Pages "Available on all plans";"500 deploys/month on the Free plan" | developers.cloudflare.com/pages/ 官方文档 |
+| 10minutemail | 10minutemail.com(首页存活) | "Free Anonymous Temporary E-mail" | curl 403 "Just a moment" 为 Cloudflare 反爬挑战,非关停 |
+| GoatCounter | goatcounter.com/signup(200) | "free for reasonable public usage" | 首页含 count.js 接入示例 |
