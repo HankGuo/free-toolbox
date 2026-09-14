@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工时计时器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f4f5f7; color: #1f2329; line-height: 1.6;
+    display: flex; justify-content: center; padding: 40px 16px;
+  }
+  .app { width: 100%; max-width: 640px; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .subtitle { color: #8a919c; font-size: 13px; margin-bottom: 24px; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 16px;
+  }
+  .card h2 { font-size: 15px; margin-bottom: 12px; color: #4b5160; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type="text"], input[type="month"] {
+    flex: 1; min-width: 160px; padding: 10px 12px; font-size: 15px;
+    border: 1px solid #dcdfe5; border-radius: 8px; outline: none;
+  }
+  input:focus { border-color: #4c6fff; }
+  button {
+    padding: 10px 18px; font-size: 15px; border: none; border-radius: 8px;
+    cursor: pointer; background: #4c6fff; color: #fff;
+  }
+  button:disabled { background: #c3c9d6; cursor: not-allowed; }
+  #stopBtn { background: #e6484d; }
+  #exportBtn { background: #1f9d63; }
+  .current {
+    margin-top: 14px; padding: 12px; border-radius: 8px;
+    background: #eef2ff; color: #3341a0; font-size: 15px; display: none;
+  }
+  .current.on { display: block; }
+  .current .elapsed { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #eef0f3; }
+  th { color: #8a919c; font-weight: 500; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .empty { color: #b0b6c0; font-size: 13px; padding: 8px 0; }
+  .total-row td { font-weight: 600; border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>工时计时器</h1>
+  <p class="subtitle">数据只存在本机浏览器 localStorage,不上传任何服务器</p>
+
+  <div class="card">
+    <h2>计时</h2>
+    <div class="row">
+      <input type="text" id="projectInput" placeholder="项目名,例如:ACME 官网改版">
+      <button id="startBtn">开始</button>
+      <button id="stopBtn" disabled>停止</button>
+    </div>
+    <div class="current" id="currentBox">
+      正在计时:<strong id="currentProject"></strong>
+      <div class="elapsed" id="elapsed">0:00:00</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>月度汇总(按项目)</h2>
+    <div class="row" style="margin-bottom:12px;">
+      <input type="month" id="monthPicker">
+      <button id="exportBtn">导出本月 CSV</button>
+    </div>
+    <table>
+      <thead><tr><th>项目</th><th class="num">时长</th><th class="num">小时</th></tr></thead>
+      <tbody id="summaryBody"></tbody>
+    </table>
+    <div class="empty" id="summaryEmpty">本月还没有记录</div>
+  </div>
+
+  <div class="card">
+    <h2>最近记录</h2>
+    <table>
+      <thead><tr><th>项目</th><th>开始</th><th>结束</th><th class="num">分钟</th></tr></thead>
+      <tbody id="recentBody"></tbody>
+    </table>
+    <div class="empty" id="recentEmpty">暂无记录</div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ================= 数据层(localStorage 持久化) ================= */
+var STORAGE_KEY = 'timeTrackerEntries';
+var ACTIVE_KEY = 'timeTrackerActive';
+
+function loadEntries() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) { return []; }
+}
+function saveEntries(entries) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+}
+function loadActive() {
+  try {
+    var raw = localStorage.getItem(ACTIVE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function saveActive(active) {
+  if (active) localStorage.setItem(ACTIVE_KEY, JSON.stringify(active));
+  else localStorage.removeItem(ACTIVE_KEY);
+}
+
+/* ================= 核心逻辑(纯函数,可独立测试) ================= */
+
+// 开始计时:返回一条进行中的记录 {project, start}
+function startTimer(project, now) {
+  now = (typeof now === 'number') ? now : Date.now();
+  return { project: project, start: now };
+}
+
+// 停止计时:把进行中记录补上 end 后追加到 entries,返回 entries
+function stopTimer(active, entries, now) {
+  now = (typeof now === 'number') ? now : Date.now();
+  if (!active) return entries;
+  entries.push({ project: active.project, start: active.start, end: now });
+  return entries;
+}
+
+// 按项目汇总某年某月(month 为 0-11)的总毫秒数,返回 {项目名: ms}
+function monthlySummary(entries, year, month) {
+  var summary = {};
+  entries.forEach(function (e) {
+    var d = new Date(e.start);
+    if (d.getFullYear() === year && d.getMonth() === month) {
+      summary[e.project] = (summary[e.project] || 0) + (e.end - e.start);
+    }
+  });
+  return summary;
+}
+
+// 筛选某年某月的记录
+function filterByMonth(entries, year, month) {
+  return entries.filter(function (e) {
+    var d = new Date(e.start);
+    return d.getFullYear() === year && d.getMonth() === month;
+  });
+}
+
+// 生成 CSV 字符串(带 BOM,Excel 打开不乱码)
+function buildCSV(entries) {
+  var lines = ['项目,开始时间,结束时间,时长(分钟)'];
+  entries.forEach(function (e) {
+    lines.push([
+      csvEscape(e.project),
+      formatDateTime(e.start),
+      formatDateTime(e.end),
+      Math.round((e.end - e.start) / 60000)
+    ].join(','));
+  });
+  return '﻿' + lines.join('\r\n');
+}
+
+function csvEscape(s) {
+  s = String(s);
+  if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function formatDateTime(ts) {
+  var d = new Date(ts);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+    ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+
+// 毫秒 -> "X 小时 Y 分钟"
+function formatDuration(ms) {
+  var min = Math.round(ms / 60000);
+  return Math.floor(min / 60) + ' 小时 ' + (min % 60) + ' 分钟';
+}
+
+// 毫秒 -> "H:MM:SS"(进行中的计时显示)
+function formatClock(ms) {
+  var s = Math.floor(ms / 1000);
+  var h = Math.floor(s / 3600);
+  var m = Math.floor((s % 3600) / 60);
+  var sec = s % 60;
+  return h + ':' + pad2(m) + ':' + pad2(sec);
+}
+
+/* ================= 界面层(仅在浏览器中运行) ================= */
+if (typeof document !== 'undefined') {
+  var projectInput = document.getElementById('projectInput');
+  var startBtn = document.getElementById('startBtn');
+  var stopBtn = document.getElementById('stopBtn');
+  var exportBtn = document.getElementById('exportBtn');
+  var monthPicker = document.getElementById('monthPicker');
+  var currentBox = document.getElementById('currentBox');
+  var currentProject = document.getElementById('currentProject');
+  var elapsedEl = document.getElementById('elapsed');
+  var summaryBody = document.getElementById('summaryBody');
+  var summaryEmpty = document.getElementById('summaryEmpty');
+  var recentBody = document.getElementById('recentBody');
+  var recentEmpty = document.getElementById('recentEmpty');
+
+  var tickTimer = null;
+
+  function nowYM() {
+    var d = new Date();
+    return { year: d.getFullYear(), month: d.getMonth() };
+  }
+
+  function refreshCurrent() {
+    var active = loadActive();
+    if (active) {
+      currentBox.className = 'current on';
+      currentProject.textContent = active.project;
+      elapsedEl.textContent = formatClock(Date.now() - active.start);
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      projectInput.disabled = true;
+      if (!tickTimer) {
+        tickTimer = setInterval(function () {
+          var a = loadActive();
+          if (a) elapsedEl.textContent = formatClock(Date.now() - a.start);
+        }, 1000);
+      }
+    } else {
+      currentBox.className = 'current';
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      projectInput.disabled = false;
+      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+    }
+  }
+
+  function refreshSummary() {
+    var val = monthPicker.value; // "YYYY-MM"
+    var year, month;
+    if (val) {
+      var parts = val.split('-');
+      year = parseInt(parts[0], 10);
+      month = parseInt(parts[1], 10) - 1;
+    } else {
+      var ym = nowYM(); year = ym.year; month = ym.month;
+    }
+    var entries = loadEntries();
+    var summary = monthlySummary(entries, year, month);
+    var names = Object.keys(summary).sort();
+    summaryBody.innerHTML = '';
+    var total = 0;
+    names.forEach(function (name) {
+      total += summary[name];
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td></td><td class="num"></td><td class="num"></td>';
+      tr.children[0].textContent = name;
+      tr.children[1].textContent = formatDuration(summary[name]);
+      tr.children[2].textContent = (summary[name] / 3600000).toFixed(2);
+      summaryBody.appendChild(tr);
+    });
+    if (names.length) {
+      var tr = document.createElement('tr');
+      tr.className = 'total-row';
+      tr.innerHTML = '<td>合计</td><td class="num"></td><td class="num"></td>';
+      tr.children[1].textContent = formatDuration(total);
+      tr.children[2].textContent = (total / 3600000).toFixed(2);
+      summaryBody.appendChild(tr);
+      summaryEmpty.style.display = 'none';
+    } else {
+      summaryEmpty.style.display = 'block';
+    }
+  }
+
+  function refreshRecent() {
+    var entries = loadEntries().slice(-10).reverse();
+    recentBody.innerHTML = '';
+    entries.forEach(function (e) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td></td><td></td><td></td><td class="num"></td>';
+      tr.children[0].textContent = e.project;
+      tr.children[1].textContent = formatDateTime(e.start);
+      tr.children[2].textContent = formatDateTime(e.end);
+      tr.children[3].textContent = Math.round((e.end - e.start) / 60000);
+      recentBody.appendChild(tr);
+    });
+    recentEmpty.style.display = entries.length ? 'none' : 'block';
+  }
+
+  startBtn.addEventListener('click', function () {
+    var project = projectInput.value.trim();
+    if (!project) { projectInput.focus(); return; }
+    saveActive(startTimer(project));
+    projectInput.value = '';
+    refreshCurrent();
+  });
+
+  stopBtn.addEventListener('click', function () {
+    var active = loadActive();
+    if (!active) return;
+    var entries = loadEntries();
+    stopTimer(active, entries);
+    saveEntries(entries);
+    saveActive(null);
+    refreshCurrent();
+    refreshSummary();
+    refreshRecent();
+  });
+
+  exportBtn.addEventListener('click', function () {
+    var val = monthPicker.value;
+    var year, month;
+    if (val) {
+      var parts = val.split('-');
+      year = parseInt(parts[0], 10);
+      month = parseInt(parts[1], 10) - 1;
+    } else {
+      var ym = nowYM(); year = ym.year; month = ym.month;
+    }
+    var monthEntries = filterByMonth(loadEntries(), year, month);
+    if (!monthEntries.length) { alert('本月没有可导出的记录'); return; }
+    var csv = buildCSV(monthEntries);
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '工时-' + year + '-' + pad2(month + 1) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  });
+
+  monthPicker.addEventListener('change', refreshSummary);
+
+  // 初始化:月份选择器默认本月
+  (function init() {
+    var d = new Date();
+    monthPicker.value = d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+    refreshCurrent();
+    refreshSummary();
+    refreshRecent();
+  })();
+}
+</script>
+</body>
+</html>

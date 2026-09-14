@@ -59,7 +59,7 @@ Claude Code 用户也可将本仓库根目录直接作为插件包安装(已含 
 
 每个 Skill 内部都写明:网络要求、适合谁、不适合谁、工具的免费额度与注册要求(全部无需信用卡,仅 Brevo 需手机短信验证)、渐进式收集清单、每步验收方法、收尾验收清单。
 
-## 实测记录(2026-09-13)
+## 实测记录(2026-09-13 ~ 09-14)
 
 核验分三个等级,如实标注:
 
@@ -73,9 +73,28 @@ Claude Code 用户也可将本仓库根目录直接作为插件包安装(已含 
 
 39 个工具的免费额度逐一抓取官网定价页核对 + 第三方评测交叉验证;官网全部存活(HTTP 200);全部无需信用卡;仅 Brevo 需手机短信验证。涉及注册账号才能走完的环节(Cloudflare Pages 部署、UptimeRobot、Sentry、Brevo 等)**未逐一注册实测**,使用前以官网当时页面为准。核验数据库:[references/tools-db.md](references/tools-db.md)。
 
+### 12 个 Skill 逐一验证状态(2026-09-14)
+
+| Skill | 验证状态 | 具体做了什么 |
+|---|---|---|
+| free-landing | 表单闭环全链路实测 + 成品结构核对 | FormSubmit 提交→激活→收信全通;landing-example.html 结构核对通过。Cloudflare Pages 部署环节需注册账号,未实测 |
+| free-monitor | 仅数据级核验 | UptimeRobot/Sentry/Instatus 均需注册账号,注册与告警环节未实测 |
+| free-freelance | 成品逻辑实测 | time-tracker-example.html 计时器逻辑 14 项断言全过(开始/停止/跨项目跨月汇总/带 BOM 的 CSV 导出/转义);invoice-example.html 结构 14 项核对通过(A4、@media print、发票号、总计等)。Calendly/Trello 需注册未实测 |
+| free-portfolio | 成品结构核对 | portfolio-example.html 结构 10 项核对通过(含 FormSubmit 接线)。部署环节需注册未实测 |
+| free-privacy | 可达性实测,交互未测 | 10minutemail.com 官网存活,但对 curl 返回 Cloudflare 反爬挑战(Just a moment),真实浏览器可用性未验证;SimpleLogin 需注册未实测 |
+| free-transcript | 仅数据级核验 | Transcript LOL 需注册账号,上传转写未实测 |
+| free-demo | 全链路实测 | Pinggy 公网链接访问本地页面成功(两种命令写法均验);localhost.run 在拦 22 端口的网络下失败 |
+| free-design | 可达性实测 | Excalidraw/Photopea/Canva 本机 HTTP 200(2026-09-14 复测);三者免注册/邮箱注册即可用,编辑交互未逐项测 |
+| free-maildomain | 仅数据级核验 | 闭环需要自有域名 + 改 DNS,无域名无法实测 |
+| free-kb | 成品人工核对 | kb-outline-example.md 为可直接照填的完整框架。Nuclino/GitBook 需注册未实测 |
+| free-aiapp | 成品语法与结构核验 | worker-example.js 语法校验通过、10 项结构核对通过(Key 走环境变量、CORS、Langfuse 上报);实际部署需海外网络 + 账号,未实测 |
+| free-opensrc | 仅数据级核验 | GitHub/Vercel 需账号,push 自动发布未实测 |
+
+说明:凡标注「需注册未实测」的环节,不是不能注册,而是注册等于以用户身份在第三方服务开户,需要用户本人授权并在场过验证码;有授权后可以逐个补测。
+
 ### 国内可达性实测
 
-中美 DNS 解析对比(cntest.ontarionet.ca)实测 40+ 域名。局限:该方法不覆盖 SNI 阻断等所有封锁手段,且网络状况随时间地区波动。
+中美 DNS 解析对比(cntest.ontarionet.ca)实测 40+ 域名(2026-09-13);免注册工具本机 curl 复测(2026-09-14):excalidraw.com、photopea.com、tally.so、canva.com、wormhole.app 均 HTTP 200。局限:DNS 对比不覆盖 SNI 阻断等所有封锁手段,curl 可达不代表浏览器交互无碍(反爬挑战只在真实浏览器能过),网络状况随时间地区波动。
 
 **已修正的清单过时信息**(原清单与现状不符处):
 
@@ -119,7 +138,13 @@ free-toolbox/
 ├── references/tools-db.md       # 39 个工具的主核验数据库(维护用)
 ├── install.sh                   # 一键软链安装到各 AI 工具
 ├── index.html                   # 网页版(单文件,零依赖,覆盖其中 5 个场景)
-├── demo-output/landing-example.html  # Skill 规范生成的落地页示例
+├── demo-output/                 # 各 Skill 规范生成的成品示例(均经结构/逻辑核验)
+│   ├── landing-example.html     # free-landing 落地页
+│   ├── time-tracker-example.html# free-freelance 计时器(逻辑 14 项断言实测)
+│   ├── invoice-example.html     # free-freelance 发票
+│   ├── portfolio-example.html   # free-portfolio 作品集
+│   ├── worker-example.js        # free-aiapp Worker + Langfuse 代码
+│   └── kb-outline-example.md    # free-kb 知识库框架
 ├── LICENSE                      # MIT
 └── README.md
 ```

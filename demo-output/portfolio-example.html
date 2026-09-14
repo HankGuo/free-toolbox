@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韩梅梅 · UI 设计师</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #fafafa; color: #1f2329; line-height: 1.7;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 20px; }
+  header { text-align: center; margin-bottom: 56px; }
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 16px;
+    background: #4c6fff; color: #fff; font-size: 36px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  header h1 { font-size: 28px; }
+  header .role { color: #4c6fff; font-size: 15px; margin: 4px 0 12px; }
+  header .bio { color: #4b5160; font-size: 15px; max-width: 480px; margin: 0 auto; }
+  section { margin-bottom: 48px; }
+  h2 {
+    font-size: 13px; color: #8a919c; text-transform: uppercase;
+    letter-spacing: 2px; margin-bottom: 16px;
+  }
+  .item {
+    background: #fff; border: 1px solid #eceef2; border-radius: 12px;
+    padding: 20px; margin-bottom: 12px;
+  }
+  .item h3 { font-size: 17px; margin-bottom: 4px; }
+  .item .tag { font-size: 12px; color: #4c6fff; background: #eef2ff; border-radius: 4px; padding: 2px 8px; margin-left: 8px; }
+  .item p { font-size: 14px; color: #4b5160; }
+  .item a { color: #4c6fff; text-decoration: none; font-size: 14px; }
+  form { background: #fff; border: 1px solid #eceef2; border-radius: 12px; padding: 20px; }
+  form label { display: block; font-size: 14px; margin-bottom: 4px; color: #4b5160; }
+  form input, form textarea {
+    width: 100%; padding: 10px 12px; font-size: 15px; margin-bottom: 14px;
+    border: 1px solid #dcdfe5; border-radius: 8px; outline: none; font-family: inherit;
+  }
+  form input:focus, form textarea:focus { border-color: #4c6fff; }
+  form button {
+    width: 100%; padding: 12px; font-size: 15px; border: none; border-radius: 8px;
+    background: #4c6fff; color: #fff; cursor: pointer;
+  }
+  .thanks {
+    display: none; background: #e8f7ef; color: #1f7a4d; border: 1px solid #b7e4cd;
+    border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; font-size: 15px;
+  }
+  footer { text-align: center; color: #b0b6c0; font-size: 13px; padding: 24px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 个人简介区 -->
+  <header>
+    <div class="avatar">韩</div>
+    <h1>韩梅梅</h1>
+    <div class="role">UI / 产品设计师 · 远程接案</div>
+    <p class="bio">6 年 B2B SaaS 与电商设计经验,擅长把复杂流程做成清爽的界面。服务过 20+ 海外客户,用作品说话。</p>
+  </header>
+
+  <!-- 作品 / 经历条目区 -->
+  <section>
+    <h2>精选作品</h2>
+    <div class="item">
+      <h3>Nordwind 电商后台改版<span class="tag">UI 设计</span></h3>
+      <p>为德国电商客户重做订单管理后台,操作路径平均缩短 40%,客户续签两年维护合同。</p>
+      <a href="#">查看案例 →</a>
+    </div>
+    <div class="item">
+      <h3>Fleeto 物流 SaaS 设计系统<span class="tag">设计系统</span></h3>
+      <p>从零搭建 60+ 组件的设计系统,覆盖 Web 与移动端,支撑 3 条产品线统一迭代。</p>
+      <a href="#">查看案例 →</a>
+    </div>
+    <div class="item">
+      <h3>Bloomly 植物电商落地页<span class="tag">网页设计</span></h3>
+      <p>两周交付品牌落地页,上线首月留资转化率 8.2%,超过客户预期一倍。</p>
+      <a href="#">查看案例 →</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>经历</h2>
+    <div class="item">
+      <h3>自由设计师<span class="tag">2023 至今</span></h3>
+      <p>独立承接海外 UI/网页设计项目,全流程负责:需求梳理、设计、交付与验收。</p>
+    </div>
+    <div class="item">
+      <h3>某出海 SaaS 公司 · 高级 UI 设计师<span class="tag">2020–2023</span></h3>
+      <p>负责核心产品线视觉与交互,主导过两次全站改版。</p>
+    </div>
+  </section>
+
+  <!-- 联系方式区:FormSubmit 表单,消息直接进邮箱 -->
+  <section>
+    <h2>联系我</h2>
+    <div class="thanks" id="thanks">已收到你的留言,我会尽快回复,谢谢!</div>
+    <form action="https://formsubmit.co/demo@example.com" method="POST">
+      <input type="hidden" name="_subject" value="作品集网站新留言">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="nextField" value="">
+      <label for="name">你的称呼</label>
+      <input type="text" id="name" name="name" required>
+      <label for="email">你的邮箱</label>
+      <input type="email" id="email" name="email" required>
+      <label for="message">想聊点什么</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+      <button type="submit">发送留言</button>
+    </form>
+    <p style="font-size:13px;color:#8a919c;margin-top:8px;">也可以直接发邮件:demo@example.com</p>
+  </section>
+
+  <footer>© 2026 韩梅梅 · 本页为单文件 HTML,部署在 Cloudflare Pages</footer>
+</div>
+
+<script>
+(function () {
+  // 提交后跳回本页并带 ?sent=1
+  var next = document.getElementById('nextField');
+  var base = location.href.split('?')[0];
+  next.value = base + '?sent=1';
+  // 从 ?sent=1 回来则显示感谢提示
+  if (location.search.indexOf('sent=1') !== -1) {
+    document.getElementById('thanks').style.display = 'block';
+    if (history.replaceState) history.replaceState(null, '', base);
+  }
+})();
+</script>
+</body>
+</html>

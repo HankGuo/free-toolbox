@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>发票 INV-2026-09-001</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #e8eaee; color: #1f2329; line-height: 1.6;
+    display: flex; flex-direction: column; align-items: center; padding: 32px 16px;
+  }
+  .toolbar { margin-bottom: 16px; }
+  .toolbar button {
+    padding: 10px 22px; font-size: 15px; border: none; border-radius: 8px;
+    cursor: pointer; background: #4c6fff; color: #fff;
+  }
+  /* A4 版面:210mm x 297mm */
+  .page {
+    width: 210mm; min-height: 297mm;
+    background: #fff; padding: 20mm 18mm;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #1f2329; padding-bottom: 16px; }
+  .head h1 { font-size: 32px; letter-spacing: 4px; }
+  .head .en { color: #8a919c; font-size: 13px; letter-spacing: 1px; }
+  .meta { text-align: right; font-size: 14px; }
+  .meta strong { font-size: 16px; }
+  .parties { display: flex; gap: 32px; margin: 24px 0; }
+  .party { flex: 1; }
+  .party h2 { font-size: 13px; color: #8a919c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .party .name { font-size: 17px; font-weight: 600; }
+  .party p { font-size: 14px; color: #4b5160; }
+  table.items { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 14px; }
+  table.items th {
+    background: #1f2329; color: #fff; font-weight: 500;
+    padding: 10px 12px; text-align: left;
+  }
+  table.items td { padding: 10px 12px; border-bottom: 1px solid #e4e7ec; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .totals { margin-left: auto; width: 280px; margin-top: 12px; font-size: 14px; }
+  .totals .line { display: flex; justify-content: space-between; padding: 6px 12px; }
+  .totals .grand {
+    background: #1f2329; color: #fff; font-size: 17px; font-weight: 600;
+    border-radius: 4px;
+  }
+  .payment { margin-top: 32px; font-size: 14px; }
+  .payment h2 { font-size: 13px; color: #8a919c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .payment p { color: #4b5160; }
+  .note { margin-top: 28px; padding-top: 12px; border-top: 1px solid #e4e7ec; font-size: 12px; color: #8a919c; }
+
+  /* 打印样式:存为 PDF 时去掉灰色背景和按钮 */
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .page { box-shadow: none; width: auto; min-height: auto; padding: 15mm; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">打印 / 存为 PDF</button>
+</div>
+
+<div class="page">
+  <div class="head">
+    <div>
+      <h1>发票</h1>
+      <div class="en">INVOICE</div>
+    </div>
+    <div class="meta">
+      <div>发票号:<strong>INV-2026-09-001</strong></div>
+      <div>开票日期:2026-09-14</div>
+      <div>付款期限:开具后 14 天内</div>
+    </div>
+  </div>
+
+  <div class="parties">
+    <div class="party">
+      <h2>服务方 / From</h2>
+      <div class="name">李雷(Lei Li 设计工作室)</div>
+      <p>中国 上海市 徐汇区 示例路 100 号</p>
+      <p>邮箱:lei.li@example.com</p>
+      <p>电话:+86 138-0000-0000</p>
+    </div>
+    <div class="party">
+      <h2>客户 / Bill To</h2>
+      <div class="name">ACME Inc.</div>
+      <p>123 Market Street, San Francisco, CA 94103, USA</p>
+      <p>Attn: Jane Smith</p>
+      <p>Email:jane@acme.example</p>
+    </div>
+  </div>
+
+  <table class="items">
+    <thead>
+      <tr><th>条目描述</th><th class="num">数量</th><th class="num">单价 (USD)</th><th class="num">小计 (USD)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>官网 UI 设计(2026 年 8 月,40 小时)</td><td class="num">40</td><td class="num">50.00</td><td class="num">2,000.00</td></tr>
+      <tr><td>品牌 Logo 优化(一次性)</td><td class="num">1</td><td class="num">300.00</td><td class="num">300.00</td></tr>
+      <tr><td>落地页前端开发(2026 年 8 月,20 小时)</td><td class="num">20</td><td class="num">45.00</td><td class="num">900.00</td></tr>
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="line"><span>小计</span><span>$3,200.00</span></div>
+    <div class="line"><span>税费</span><span>$0.00</span></div>
+    <div class="line grand"><span>总计 (USD)</span><span>$3,200.00</span></div>
+  </div>
+
+  <div class="payment">
+    <h2>收款方式 / Payment</h2>
+    <p>PayPal:paypal.me/leili-design(收款邮箱 lei.li@example.com)</p>
+    <p>银行转账(Wire):Bank of China Shanghai Branch · SWIFT:BKCHCNBJ300 · A/C:1234 5678 9012 · 户名:LI LEI</p>
+    <p>转账请注明发票号 INV-2026-09-001。</p>
+  </div>
+
+  <div class="note">感谢合作!如对本发票有任何疑问,请联系 lei.li@example.com。</div>
+</div>
+</body>
+</html>
