@@ -179,6 +179,28 @@ free-toolbox/
 
 欢迎补充新场景或修正过时额度:新场景在 `skills/` 下新建目录(参照现有 Skill 的结构),额度修正改 `references/tools-db.md` 及对应 Skill 内嵌数据。提 PR 时请附官网定价页链接作为依据。
 
+---
+
+## 🧩 Hank 的 AI 工具矩阵
+
+本项目是 Hank AI 产品矩阵中的一个环节。完整矩阵：
+
+| 项目 | 角色 | 状态 |
+|---|---|---|
+| 🎬 [**video-studio**](https://github.com/HankGuo/video-studio) | AI 视频创作工作流 | v0.2.x |
+| 🧠 [**agent-matrix**](https://github.com/HankGuo/agent-matrix) | Agent 注册与派单 | v0.x |
+| 🎮 [**agent-battle**](https://github.com/HankGuo/agent-battle) | 多 Agent 对战竞技场 | v0.x |
+| 🎪 [**cyber-temple**](https://github.com/HankGuo/cyber-temple) | 线下 AI 活动 Agent 社交 | v0.x WIP |
+| 🤝 [**open-meetup**](https://github.com/HankGuo/open-meetup) | 实时协作与分享 | v0.x |
+| 🌐 [**webppt**](https://github.com/HankGuo/webppt) | 内容展示与沉淀 | 在线 |
+| 🧰 **free-toolbox**（本仓库） | 精选免费 AI 工具（国内可达） | v0.x |
+| 📝 [**yizhi-chengwen**](https://github.com/HankGuo/yizhi-chengwen) | AI 公文生成（商业软件） | 商业 |
+| 🏢 [**ai-weapon**](https://github.com/HankGuo/ai-weapon) | AGI 实战经验沉淀 | 在线 |
+
+> 公众号「**算力白肉**」会同步更新实战案例。
+
+---
+
 ## License
 
 [MIT](LICENSE) © 2026 HANK
