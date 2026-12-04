@@ -2,6 +2,29 @@
 
 把 [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev)(1300+ 个免费工具)里**真正能用**的工具,封装成 **12 个互相独立的 Skill**,每个 Skill 是一个完整闭环:你交代一句人话,AI 渐进式问你 1-2 个信息,直接生成成品文件(落地页、发票、计时器、代码),并把外部网站的操作压缩成编号短句,走完你就拥有一件具体的东西。
 
+
+### English Summary
+
+**free-toolbox** turns the 1300+ entries of [`free-for-dev`](https://github.com/ripienaar/free-for-dev) into
+**12 independent, actually-usable Agent Skills**. Each one is a complete closed loop: you say it in plain
+language, the AI asks 1–2 clarifying questions, and you end up holding a concrete artifact — a landing page,
+an invoice, a time tracker, a transcript, a code file.
+
+- **Curated, not dumped** — every tool's free tier, signup requirement and mainland-China reachability was
+  verified one by one on **2026-09-13**; two loops were additionally run end-to-end on real machines
+- **12 separate skills, not one giant skill** — each loads only its own ~100 lines when triggered, so context
+  stays small and skills never interfere
+- **Single source of truth** — `install.sh` symlinks into Claude Code / Codex CLI / Kimi Code / generic agents
+- **Dual form** — usable as a Skill *and* as a standalone web app
+
+> Keywords: `free tier tools` · `free AI tools curated` · `free-for-dev` · `Agent Skills collection`
+> `zero-cost SaaS alternative` · `indie hacker toolkit` · `free tools China accessible` · `ready-to-use AI workflows`
+
+<p align="center">
+  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
+  <br/>
+  <sub>📮 <b>公众号「算力白肉」</b> —— 记录这些工程背后的真实产研决策与踩坑实录 · 微信扫一扫关注</sub>
+</p>
 所有工具的免费额度、注册要求、国内外网络可达性,于 **2026-09-13 逐一核验**;其中两个闭环做了**真机全链路实测**(证据见下文「实测记录」)。
 
 ## 为什么是 12 个独立 Skill 而不是一个大 Skill

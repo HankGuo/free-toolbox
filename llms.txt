@@ -1,0 +1,28 @@
+# free-toolbox
+
+> Turns the 1300+ entries of free-for-dev into 12 independent, actually-usable Agent Skills. Each one is a complete closed loop: you say it in plain language, the AI asks 1-2 clarifying questions, and you end up holding a concrete artifact — a landing page, an invoice, a time tracker, a transcript, a code file.
+
+## Canonical Quick Facts
+
+- **Project**: `free-toolbox` (MIT License, maintained by HankGuo / 算力白肉)
+- **Category**: Free-Tier AI Tools, Curated Free Software List, Agent Skills Collection, Zero-Cost SaaS Alternative, Indie Hacker Toolkit
+- **Scope**: 12 mutually independent Skills, each loading only its own ~100 lines when triggered, so context stays small and skills never interfere
+- **Verification**: Every tool's free tier, signup requirement and mainland-China network reachability was checked one by one on 2026-09-13; two loops additionally ran end-to-end on real machines
+- **Delivery Form**: Dual form — usable as an Agent Skill and as a standalone web app
+- **Install**: `./install.sh` symlinks into Claude Code, Codex CLI, Kimi Code and generic agent skill directories; the repo stays the single source of truth
+- **Artifacts**: Landing page, invoice, time tracker, knowledge-base outline, portfolio, worker script, and more — produced as real files
+
+## Documentation & Entry Points
+
+- [README.md](./README.md): Full Chinese documentation: rationale, install matrix, verified free-tier table, real-machine test records
+- [references/tools-db.md](./references/tools-db.md): The curated tool database with free-tier and reachability verification notes
+- [skills/](./skills/): The 12 independent Skill definitions (SKILL.md each)
+- [install.sh](./install.sh): Installer that symlinks the Skills into each supported agent's scan directory
+- [index.html](./index.html): Standalone web-app form of the toolbox
+- [demo-output/](./demo-output/): Real artifacts produced by the skills (landing page, invoice, tracker, outline, portfolio)
+
+## Related
+
+- [算力白肉 · 个人主页](https://aichi.food/) — HANK（五花肉）的作品库与手记
+- [GitHub Profile](https://github.com/HankGuo) — 全部开源项目与代表作
+- 公众号「算力白肉」— 记录这些工程背后的真实产研决策与踩坑实录（见 README 顶部二维码）
