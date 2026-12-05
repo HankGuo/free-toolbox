@@ -20,11 +20,6 @@ an invoice, a time tracker, a transcript, a code file.
 > Keywords: `free tier tools` · `free AI tools curated` · `free-for-dev` · `Agent Skills collection`
 > `zero-cost SaaS alternative` · `indie hacker toolkit` · `free tools China accessible` · `ready-to-use AI workflows`
 
-<p align="center">
-  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
-  <br/>
-  <sub>📮 <b>公众号「算力白肉」</b> —— 记录这些工程背后的真实产研决策与踩坑实录 · 微信扫一扫关注</sub>
-</p>
 所有工具的免费额度、注册要求、国内外网络可达性,于 **2026-09-13 逐一核验**;其中两个闭环做了**真机全链路实测**(证据见下文「实测记录」)。
 
 ## 为什么是 12 个独立 Skill 而不是一个大 Skill
@@ -229,3 +224,14 @@ free-toolbox/
 [MIT](LICENSE) © 2026 HANK
 
 致谢:数据源 [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) 及 1600+ 位贡献者。
+
+<details>
+<summary><sub>微信公众号 · 扫码关注「算力白肉」</sub></summary>
+
+<p align="center">
+  <img src="./assets/wechat_qr.jpg" alt="公众号「算力白肉」二维码" width="150"/>
+  <br/>
+  <sub>真实产研实录 · 不写 AI 味文章 —— 这些工程背后的取舍、踩坑与实测数据</sub>
+</p>
+
+</details>
